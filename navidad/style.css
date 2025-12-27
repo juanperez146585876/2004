@@ -1,0 +1,181 @@
+  body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #0a1128 0%, #1a2744 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Título animado */
+        h1 {
+            font-family: 'Georgia', serif;
+            font-size: 4rem;
+            color: #fff;
+            text-shadow: 
+                0 0 10px #fff,
+                0 0 20px #fff,
+                0 0 30px #ff0080,
+                0 0 40px #ff0080,
+                0 0 70px #ff0080;
+            margin-bottom: 2rem;
+            animation: titleGlow 2s ease-in-out infinite alternate,
+                       titleFloat 3s ease-in-out infinite;
+            z-index: 100;
+            position: relative;
+        }
+
+        @keyframes titleGlow {
+            from {
+                text-shadow: 
+                    0 0 10px #fff,
+                    0 0 20px #fff,
+                    0 0 30px #ff0080,
+                    0 0 40px #ff0080;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #fff,
+                    0 0 30px #ffd700,
+                    0 0 40px #ffd700,
+                    0 0 50px #ffd700,
+                    0 0 60px #ffd700;
+            }
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Contenedor del árbol */
+        main {
+            width: var(--size);
+            height: var(--size);
+            --size: 60vmin;
+            margin: auto;
+            position: relative;
+            display: flex;
+            perspective: 100vmin;
+            --back: hsl(173 100% 50%);
+            --fore: hsl(var(--fore-hue) 100% 50%);
+            --fore-hue: 343;
+            animation: colors 20000ms infinite linear;
+            z-index: 10;
+        }
+
+        /* Estrella en la punta */
+        .star {
+            position: absolute;
+            top: -8vmin;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8vmin;
+            height: 8vmin;
+            z-index: 1000;
+            animation: starRotate 4s linear infinite, starPulse 1.5s ease-in-out infinite;
+        }
+
+        .star::before,
+        .star::after {
+            content: '⭐';
+            position: absolute;
+            font-size: 8vmin;
+            filter: drop-shadow(0 0 10px #ffd700) drop-shadow(0 0 20px #ffed4e);
+        }
+
+        @keyframes starRotate {
+            from { transform: translateX(-50%) rotate(0deg); }
+            to { transform: translateX(-50%) rotate(360deg); }
+        }
+
+        @keyframes starPulse {
+            0%, 100% { 
+                filter: drop-shadow(0 0 10px #ffd700) drop-shadow(0 0 20px #ffed4e);
+                transform: translateX(-50%) scale(1);
+            }
+            50% { 
+                filter: drop-shadow(0 0 20px #ffd700) drop-shadow(0 0 40px #ffed4e);
+                transform: translateX(-50%) scale(1.2);
+            }
+        }
+
+        ul {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            margin: auto;
+            list-style: none;
+            transform-origin: 50% 0%;
+        }
+
+        li {
+            --size: 1vmin;
+            width: var(--size);
+            height: var(--size);
+            border-radius: 50%;
+            background: var(--back);
+            margin-bottom: calc(var(--size) * 0.5);
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        @property --fore-hue {
+            syntax: "<number>";
+            inherits: true;
+            initial-value: 343;
+        }
+
+        @keyframes colors {
+            10% { --fore-hue: 343; }
+            30% { --fore-hue: 383; }
+            70% { --fore-hue: 213; }
+            90%, 100% { --fore-hue: 343; }
+        }
+
+        /* Nieve */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            font-size: 1.5rem;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Fuegos artificiales */
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            z-index: 5;
+        }
+
+        .firework::before,
+        .firework::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: inherit;
+        }
+
+        @keyframes fireworkExplosion {
+            0% {
+                transform: translate(0, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y));
+                opacity: 0;
+            }
+        }
